@@ -4,13 +4,17 @@ function Player(symbol) {
 }
 
 Player.prototype.mark = function() {return this.symbol};
-Player.prototype.makeMove = function(board, otherPlayer, x, y) {
-    if (!board.gameOver) {
-        let cell = board.find(x, y);
+Player.prototype.makeMove = function(b, otherPlayer, x, y) {
+    if (!b.gameOver) {
+        let cell = b.find(x, y);
         cell.mark(this.symbol);
-        updateBoardUI(otherPlayer, this, board);
-        if (board.checkWin()) {
-            board.gameOver = true;
+        updateBoardUI(otherPlayer, this, b);
+        b.gameOver = b.checkWin();
+        if ((b.board[0].indexOf("") === -1) && (b.board[1].indexOf("") === -1) && (b.board[2].indexOf("") === -1)) {
+            b.gameOver = true;
+            document.getElementById("status").textContent = "It's a draw!";
+        }
+        else if (b.gameOver) {
             //alert(`Player ${this.symbol} wins!`);
             document.getElementById("status").textContent = `Player ${this.symbol} wins!`;
         } else {
