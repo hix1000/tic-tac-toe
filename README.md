@@ -47,10 +47,10 @@ test Cell.mark, Board.find
 - expected result: `X`
 PASS
 
-test Player.mark
+test Player.symbol
 - code
 ``` js
-    console.log(_playerX.mark());
+    console.log(_playerX.symbol());
 ```
 - expected result: `X`
 PASS

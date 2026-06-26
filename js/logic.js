@@ -1,13 +1,13 @@
 //#region Business logic
 function Player(symbol) {
-    this.symbol = symbol;
+    this._symbol = symbol;
 }
 
-Player.prototype.mark = function() {return this.symbol};
+Player.prototype.symbol = function() {return this._symbol};
 Player.prototype.makeMove = function(b, otherPlayer, x, y) {
     if (!b.gameOver) {
         let cell = b.find(x, y);
-        cell.mark(this.symbol);
+        cell.mark(this._symbol);
         updateBoardUI(otherPlayer, this, b);
         b.gameOver = b.checkWin();
         if ((b.board[0].indexOf("") === -1) && (b.board[1].indexOf("") === -1) && (b.board[2].indexOf("") === -1)) {
@@ -16,7 +16,7 @@ Player.prototype.makeMove = function(b, otherPlayer, x, y) {
         }
         else if (b.gameOver) {
             //alert(`Player ${this.symbol} wins!`);
-            document.getElementById("status").textContent = `Player ${this.symbol} wins!`;
+            document.getElementById("status").textContent = `Player ${this._symbol} wins!`;
             disableButtons(this, otherPlayer, b);
         } else {
             return;
@@ -75,7 +75,7 @@ Board.prototype.checkWin = function() {
 
 //#region UI logic
 function updateBoardUI(player, otherPlayer, board) {
-    document.getElementById("status").textContent = `Player ${player.mark()}'s turn`;
+    document.getElementById("status").textContent = `Player ${player.symbol()}'s turn`;
     for (let y = 0; y < 3; y++) {
         for (let x = 0; x < 3; x++) { 
             // Update the UI for each cell
@@ -90,7 +90,7 @@ function updateBoardUI(player, otherPlayer, board) {
                     break;
                 default:
                     document.querySelector(`#row${x}-col${y}`)
-                    .innerHTML = `<button onclick="_player${player.mark()}.makeMove(_board, _player${otherPlayer.mark()}, ${x}, ${y})">Mark ${player.mark()}</button>`;
+                    .innerHTML = `<button onclick="_player${player.symbol()}.makeMove(_board, _player${otherPlayer.symbol()}, ${x}, ${y})">Mark ${player.symbol()}</button>`;
                     break;
             }
         }
@@ -103,7 +103,7 @@ function disableButtons(player, otherPlayer, board) {
             switch (board.find(x, y).getValue()) {
                 case "":
                     document.querySelector(`#row${x}-col${y}`)
-                    .innerHTML = `<button onclick="_player${player.mark()}.makeMove(_board, _player${otherPlayer.mark()}, ${x}, ${y})" disabled>Mark ${player.mark()}</button>`;
+                    .innerHTML = `<button onclick="_player${player.symbol()}.makeMove(_board, _player${otherPlayer.symbol()}, ${x}, ${y})" disabled>Mark ${player.symbol()}</button>`;
                     break;
                 default:
                     break;
