@@ -45,7 +45,6 @@ Cell.prototype.mark = function(symbol) {
 };
 
 Board.prototype.find = function(x, y) {
-    console.log(`X: ${x}, Y: ${y}, Board: ${this.board}, Object: ${this}`);
     return new Cell(x, y, this.board[x][y], this)
 };
 
