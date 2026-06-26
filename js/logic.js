@@ -2,13 +2,21 @@
 function Player(symbol) {
     this.symbol = symbol;
 }
+
 Player.prototype.mark = function() {return this.symbol};
-Player.prototype.makeMove = function(board, x, y, difficulty) {
-    if (board.gameOver) {
-        return;
+Player.prototype.makeMove = function(board, otherPlayer, x, y) {
+    if (!board.gameOver) {
+        let cell = board.find(x, y);
+        cell.mark(this.symbol);
+        updateBoardUI(otherPlayer, this, board);
+        if (board.checkWin()) {
+            board.gameOver = true;
+            //alert(`Player ${this.symbol} wins!`);
+            document.getElementById("status").textContent = `Player ${this.symbol} wins!`;
+        } else {
+            return;
+        }
     }
-    let cell = board.find(x, y);
-    cell.mark(this.symbol);
 };
 
 function Board() {
@@ -36,9 +44,12 @@ Cell.prototype.mark = function(symbol) {
     this.parentBoard.board[this.x][this.y] = symbol;
 };
 
-board.prototype.find = function(x, y) {return new Cell(x, y, this.board[x][y], this)};
+Board.prototype.find = function(x, y) {
+    console.log(`X: ${x}, Y: ${y}, Board: ${this.board}, Object: ${this}`);
+    return new Cell(x, y, this.board[x][y], this)
+};
 
-board.prototype.checkWin = function() {
+Board.prototype.checkWin = function() {
     let b = this.board;
     for (let i = 0; i < 3; i++) {
         if (b[i][0] && b[i][0] === b[i][1] && b[i][1] === b[i][2]) {
@@ -59,7 +70,46 @@ board.prototype.checkWin = function() {
 //#endregion
 
 //#region UI logic
+function updateBoardUI(player, otherPlayer, board) {
+    document.getElementById("status").textContent = `Player ${player.mark()}'s turn`;
+    for (let y = 0; y < 3; y++) {
+        for (let x = 0; x < 3; x++) {  
+            let cell = board.find(x, y);
+            // Update the UI for each cell
+            switch (cell.getValue()) {
+                case "X":
+                    document.querySelector(`#row${x}-col${y}`)
+                    .innerHTML = "<div class=\"flex-container\"><p>X</p></div>";
+                    break;
+                case "O":
+                    document.querySelector(`#row${x}-col${y}`)
+                    .innerHTML = "<div class=\"flex-container\"><p>O</p></div>";
+                    break;
+                default:
+                    document.querySelector(`#row${x}-col${y}`)
+                    .innerHTML = `<button onclick="_player${player.mark()}.makeMove(_board, _player${otherPlayer.mark()}, ${x}, ${y})">Mark ${player.mark()}</button>`;
+                    break;
+            }
+        }
+    }
+}
+
+function makeMove(x, y, player, otherPlayer, board) {
+    player.makeMove(board, otherPlayer, x, y);
+    
+    if (board.checkWin()) {
+        
+        board.gameOver = true;
+    }
+}
+
+//global variables
+let _playerX = new Player("X");
+let _playerO = new Player("O");
+
+let _board = new Board();
+
 window.onload = function() {
-    let board = new Board();
+    updateBoardUI(_playerX, _playerO, _board);
 };
 //#endregion
