@@ -17,6 +17,7 @@ Player.prototype.makeMove = function(b, otherPlayer, x, y) {
         else if (b.gameOver) {
             //alert(`Player ${this.symbol} wins!`);
             document.getElementById("status").textContent = `Player ${this.symbol} wins!`;
+            disableButtons(this, otherPlayer, b);
         } else {
             return;
         }
@@ -76,10 +77,9 @@ Board.prototype.checkWin = function() {
 function updateBoardUI(player, otherPlayer, board) {
     document.getElementById("status").textContent = `Player ${player.mark()}'s turn`;
     for (let y = 0; y < 3; y++) {
-        for (let x = 0; x < 3; x++) {  
-            let cell = board.find(x, y);
+        for (let x = 0; x < 3; x++) { 
             // Update the UI for each cell
-            switch (cell.getValue()) {
+            switch (board.find(x, y).getValue()) {
                 case "X":
                     document.querySelector(`#row${x}-col${y}`)
                     .innerHTML = "<div class=\"flex-container\"><p>X</p></div>";
@@ -97,15 +97,20 @@ function updateBoardUI(player, otherPlayer, board) {
     }
 }
 
-function makeMove(x, y, player, otherPlayer, board) {
-    player.makeMove(board, otherPlayer, x, y);
-    
-    if (board.checkWin()) {
-        
-        board.gameOver = true;
+function disableButtons(player, otherPlayer, board) {
+    for (let y = 0; y < 3; y++) {
+        for (let x = 0; x < 3; x++) {
+            switch (board.find(x, y).getValue()) {
+                case "":
+                    document.querySelector(`#row${x}-col${y}`)
+                    .innerHTML = `<button onclick="_player${player.mark()}.makeMove(_board, _player${otherPlayer.mark()}, ${x}, ${y})" disabled>Mark ${player.mark()}</button>`;
+                    break;
+                default:
+                    break;
+            }
+        }
     }
 }
-
 //global variables
 let _playerX = new Player("X");
 let _playerO = new Player("O");

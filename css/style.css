@@ -4,8 +4,7 @@ body {
 
 .game-board {
     display: grid;
-    grid-template-rows: repeat(3, 1fr);
-    grid-template-columns: repeat(3, 1fr);
+    grid-template: repeat(3, 1fr) / repeat(3, 1fr);
     gap: 5px;
     width: 300px;
     height: 300px;
@@ -38,4 +37,9 @@ button:hover {
 }
 button:active {
     background-color: gray;
+}
+
+button:disabled {
+    background-color: lightgray;
+    color: gray;
 }
